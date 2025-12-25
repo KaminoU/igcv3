@@ -17,6 +17,15 @@ export enum LogLevel {
   SILENT = 4,
 }
 
+/** Mapping from string log level names to LogLevel enum values. */
+export const LOG_LEVEL_MAP: Readonly<Record<string, LogLevel>> = {
+  debug: LogLevel.DEBUG,
+  info: LogLevel.INFO,
+  warn: LogLevel.WARN,
+  error: LogLevel.ERROR,
+  silent: LogLevel.SILENT,
+} as const;
+
 export interface LoggerIcons {
   debug: string;
   info: string;
@@ -127,14 +136,7 @@ export class Logger {
       return LogLevel.DEBUG;
     }
     if (options.logLevel) {
-      const levelMap: Record<string, LogLevel> = {
-        debug: LogLevel.DEBUG,
-        info: LogLevel.INFO,
-        warn: LogLevel.WARN,
-        error: LogLevel.ERROR,
-        silent: LogLevel.SILENT,
-      };
-      const level = levelMap[options.logLevel.toLowerCase()];
+      const level = LOG_LEVEL_MAP[options.logLevel.toLowerCase()];
       if (level !== undefined) return level;
     }
     return currentLevel;
