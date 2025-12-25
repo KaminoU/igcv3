@@ -1,0 +1,32 @@
+# Manual manifest - tests ad-hoc certificate generation without presets
+
+- cn: 'legacy.system.local'
+  countryName: 'US'
+  stateOrProvinceName: 'California'
+  localityName: 'San Francisco'
+  organizationName: 'Legacy Corp'
+  organizationalUnitName:
+    - 'Old Systems'
+    - 'Datacenter A'
+  validityDays: 3650
+  subjectAltName:
+    - 'DNS:legacy.system.local'
+    - 'DNS:legacy.internal'
+    - 'IP:192.168.1.100'
+  key:
+    algo: 'rsa'
+    size: 4096
+  output:
+    dir: './output/manual'
+    filename: 'legacy-cert'
+
+- cn: 'custom.example.com'
+  countryName: 'DE'
+  organizationName: 'Custom GmbH'
+  organizationalUnitName: 'IT'
+  validityDays: 730
+  subjectAltName:
+    - 'DNS:custom.example.com'
+    - 'DNS:www.custom.example.com'
+  output:
+    dir: './output/manual'

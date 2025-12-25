@@ -1,0 +1,67 @@
+# Preset with variables for testing --vars option
+# Tests variable substitution in OU and SAN
+
+logging:
+  level: 'error'
+  showIcons: false
+  showTimestamp: false
+
+ui:
+  clearOnBanner: false
+  showBanner: false
+
+pki:
+  interactive: false
+  sanitizeName: true
+  mergePresets: false
+  defaults:
+    countryName: 'FR'
+    stateOrProvinceName: 'Test-State'
+    localityName: 'Test-City'
+    organizationName: 'Test Org'
+    organizationalUnitName: 'Test OU'
+    validityDays: 365
+    preset: 'with-vars'
+  keys:
+    algo: 'rsa'
+    size: 2048
+    encoding: 'pem'
+  csr:
+    signature: 'sha256'
+    encoding: 'pem'
+
+storage:
+  paths:
+    output: './certs'
+    archive: './archive'
+  filename:
+    format: '{{COMMON_NAME}}'
+    timestampFormat: 'yyyyMMdd_HHmmss'
+  conflict:
+    strategy: 'overwrite'
+    archiveFormat: '{{FILENAME}}{{EXTENSION}}.{{TIMESTAMP}}.bak'
+
+presets:
+  with-vars:
+    description: 'Preset with variables'
+    validityDays: 90
+    variables:
+      PROJECT:
+        type: 'input'
+        message: 'Project Name'
+      ENV:
+        type: 'list'
+        message: 'Environment'
+        choices: ['dev', 'staging', 'prod']
+      IP_ADDRESS:
+        type: 'input'
+        message: 'IP Address'
+        validate: '^[0-9.]+$'
+    organizationalUnitName:
+      - '{{PROJECT}}'
+      - '{{ENV}}'
+    subjectAltName:
+      templates:
+        - 'DNS:{{COMMON_NAME}}'
+        - 'DNS:{{COMMON_NAME}}.{{ENV}}.local'
+        - 'IP:{{IP_ADDRESS}}'

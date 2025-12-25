@@ -1,0 +1,18 @@
+# ECDSA P-256 test configuration
+storage:
+  filename:
+    format: "{{COMMON_NAME}}"
+  conflict:
+    strategy: overwrite
+
+pki:
+  keys:
+    algo: ecdsa
+    curve: P-256
+    encoding: pem
+  csr:
+    signatureAlgorithm: sha256
+  defaults:
+    countryName: FR
+    organizationName: Test ECDSA
+    validityDays: 365

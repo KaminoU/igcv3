@@ -1,0 +1,51 @@
+# Simple preset configuration for testing
+# Minimal config with one basic preset
+
+logging:
+  level: 'error'
+  showIcons: false
+  showTimestamp: false
+
+ui:
+  clearOnBanner: false
+  showBanner: false
+
+pki:
+  interactive: false
+  sanitizeName: true
+  mergePresets: false
+  defaults:
+    countryName: 'FR'
+    stateOrProvinceName: 'Test-State'
+    localityName: 'Test-City'
+    organizationName: 'Test Org'
+    organizationalUnitName: 'Test OU'
+    validityDays: 365
+    preset: 'simple'
+  keys:
+    algo: 'rsa'
+    size: 2048
+    encoding: 'pem'
+  csr:
+    signature: 'sha256'
+    encoding: 'pem'
+
+storage:
+  paths:
+    output: './certs'
+    archive: './archive'
+  filename:
+    format: '{{COMMON_NAME}}'
+    timestampFormat: 'yyyyMMdd_HHmmss'
+  conflict:
+    strategy: 'error'
+    archiveFormat: '{{FILENAME}}{{EXTENSION}}.{{TIMESTAMP}}.bak'
+
+presets:
+  simple:
+    description: 'Simple test preset'
+    validityDays: 30
+    organizationalUnitName: 'Simple OU'
+    subjectAltName:
+      templates:
+        - 'DNS:{{COMMON_NAME}}'

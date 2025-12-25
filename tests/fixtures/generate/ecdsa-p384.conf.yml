@@ -1,0 +1,18 @@
+# ECDSA P-384 test configuration
+storage:
+  filename:
+    format: "{{COMMON_NAME}}"
+  conflict:
+    strategy: overwrite
+
+pki:
+  keys:
+    algo: ecdsa
+    curve: P-384
+    encoding: pem
+  csr:
+    signatureAlgorithm: sha384
+  defaults:
+    countryName: FR
+    organizationName: Test ECDSA P384
+    validityDays: 365

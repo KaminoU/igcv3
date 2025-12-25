@@ -1,0 +1,16 @@
+# =============================================================================
+# Bundle Chain Configuration - Amazon
+# =============================================================================
+# Used for testing 'igc bundle --chain' option with multiple intermediates
+# Chain order: intermediate(s) first, then root
+# =============================================================================
+
+chain:
+  # Intermediate certificate(s) - order matters (closest to leaf first)
+  intermediates:
+    - amazon-intermediate1.pem
+    - amazon-intermediate2.pem
+    - amazon-intermediate3.pem
+
+  # Root certificate (trust anchor)
+  root: amazon-root.pem

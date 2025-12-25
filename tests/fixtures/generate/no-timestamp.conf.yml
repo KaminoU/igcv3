@@ -1,0 +1,27 @@
+# Test configuration with no timestamp in filenames
+storage:
+  filename:
+    format: '{{COMMON_NAME}}'
+    timestampFormat: ''
+  paths:
+    output: './output'
+  conflict:
+    strategy: overwrite
+
+pki:
+  keys:
+    algo: rsa
+    size: 2048
+    encoding: pem
+  csr:
+    signatureAlgorithm: sha256
+  defaults:
+    countryName: FR
+    organizationName: Test Org
+    validityDays: 365
+
+presets:
+  web-standard:
+    description: 'Standard web preset'
+    extensions:
+      serverAuth: true

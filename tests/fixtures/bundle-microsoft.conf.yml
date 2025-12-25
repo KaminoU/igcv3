@@ -1,0 +1,14 @@
+# =============================================================================
+# Bundle Chain Configuration - Microsoft
+# =============================================================================
+# Used for testing 'igc bundle --chain' option
+# Chain order: intermediate(s) first, then root
+# =============================================================================
+
+chain:
+  # Intermediate certificate(s) - order matters (closest to leaf first)
+  intermediates:
+    - microsoft-intermediate.pem
+
+  # Root certificate (trust anchor)
+  root: microsoft-root.pem

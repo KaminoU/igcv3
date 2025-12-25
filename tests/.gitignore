@@ -1,0 +1,6 @@
+# Test output files
+output/*
+!output/.gitkeep
+
+# Log files
+*.log

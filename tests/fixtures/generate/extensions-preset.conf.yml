@@ -1,0 +1,66 @@
+# Preset with extensions (serverAuth, clientAuth) for mTLS testing
+
+logging:
+  level: 'error'
+  showIcons: false
+  showTimestamp: false
+
+ui:
+  clearOnBanner: false
+  showBanner: false
+
+pki:
+  interactive: false
+  sanitizeName: true
+  mergePresets: false
+  defaults:
+    countryName: 'FR'
+    stateOrProvinceName: 'Test-State'
+    localityName: 'Test-City'
+    organizationName: 'Test Org'
+    organizationalUnitName: 'Test OU'
+    validityDays: 365
+    preset: 'mtls'
+  keys:
+    algo: 'rsa'
+    size: 2048
+    encoding: 'pem'
+  csr:
+    signature: 'sha256'
+    encoding: 'pem'
+
+storage:
+  paths:
+    output: './certs'
+    archive: './archive'
+  filename:
+    format: '{{COMMON_NAME}}'
+    timestampFormat: 'yyyyMMdd_HHmmss'
+  conflict:
+    strategy: 'overwrite'
+    archiveFormat: '{{FILENAME}}{{EXTENSION}}.{{TIMESTAMP}}.bak'
+
+presets:
+  mtls:
+    description: 'mTLS Service (Server + Client Auth)'
+    validityDays: 90
+    organizationalUnitName: 'Internal Services'
+    extensions:
+      serverAuth: true
+      clientAuth: true
+    subjectAltName:
+      templates:
+        - 'DNS:{{COMMON_NAME}}'
+        - 'DNS:{{COMMON_NAME}}.internal'
+        - 'DNS:localhost'
+
+  client-only:
+    description: 'Client Auth Only (VPN/User)'
+    validityDays: 365
+    organizationalUnitName: 'Users'
+    sanitizeName: false
+    extensions:
+      serverAuth: false
+      clientAuth: true
+    subjectAltName:
+      templates: []

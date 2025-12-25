@@ -1,0 +1,17 @@
+# Ed25519 test configuration
+storage:
+  filename:
+    format: "{{COMMON_NAME}}"
+  conflict:
+    strategy: overwrite
+
+pki:
+  keys:
+    algo: ed25519
+    encoding: pem
+  csr:
+    signatureAlgorithm: sha256
+  defaults:
+    countryName: FR
+    organizationName: Test Ed25519
+    validityDays: 365

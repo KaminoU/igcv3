@@ -1,0 +1,17 @@
+# Simple manifest for batch generation testing
+# Generates 3 certificates using the simple preset
+
+- cn: 'test-server-01.local'
+  preset: 'simple'
+  output:
+    dir: './output'
+
+- cn: 'test-server-02.local'
+  preset: 'simple'
+  output:
+    dir: './output'
+
+- cn: 'test-server-03.local'
+  preset: 'simple'
+  output:
+    dir: './output'

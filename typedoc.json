@@ -1,0 +1,39 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "docs",
+  "plugin": [],
+  "exclude": [
+    "**/*.test.ts",
+    "**/tests/**",
+    "**/node_modules/**"
+  ],
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "excludeInternal": true,
+  "includeVersion": true,
+  "readme": "README.md",
+  "name": "igcv3",
+  "navigationLinks": {
+    "GitHub": "https://github.com/KaminoU/igcv3"
+  },
+  "sidebarLinks": {
+    "Documentation": "https://KaminoU.github.io/igcv3/"
+  },
+  "githubPages": true,
+  "hideGenerator": true,
+  "searchInComments": true,
+  "categorizeByGroup": true,
+  "sort": ["source-order"],
+  "kindSortOrder": [
+    "Class",
+    "Interface",
+    "TypeAlias",
+    "Function",
+    "Variable"
+  ],
+  "validation": {
+    "invalidLink": false
+  }
+}

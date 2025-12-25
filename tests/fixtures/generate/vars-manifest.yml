@@ -1,0 +1,28 @@
+# Manifest with variables - tests --vars substitution in batch mode
+
+- cn: 'api.myproject.dev'
+  preset: 'with-vars'
+  vars:
+    PROJECT: 'myproject'
+    ENV: 'dev'
+    IP_ADDRESS: '10.0.1.10'
+  output:
+    dir: './output/dev'
+
+- cn: 'api.myproject.staging'
+  preset: 'with-vars'
+  vars:
+    PROJECT: 'myproject'
+    ENV: 'staging'
+    IP_ADDRESS: '10.0.2.10'
+  output:
+    dir: './output/staging'
+
+- cn: 'api.myproject.prod'
+  preset: 'with-vars'
+  vars:
+    PROJECT: 'myproject'
+    ENV: 'prod'
+    IP_ADDRESS: '10.0.3.10'
+  output:
+    dir: './output/prod'

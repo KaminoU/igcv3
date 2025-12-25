@@ -1,0 +1,75 @@
+# =============================================================================
+# .gitignore - igcv3
+# =============================================================================
+
+# --- Root dotfiles (ignore all except git-related and CI) ---
+/.*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/.editorconfig
+!/.eslintrc.json
+!/.prettierrc
+!/.markdownlint.json
+
+# --- Node.js ---
+node_modules/
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# --- Build ---
+dist/
+build/
+coverage/
+docs/
+
+# --- Environment & Secrets (CRITICAL) ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.csr
+*.crt
+*.p12
+*.pfx
+
+# --- Test Fixtures (tracked) ---
+!tests/fixtures/**/*.pem
+!tests/fixtures/**/*.crt
+!tests/fixtures/**/*.csr
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+*.swp
+*.sublime-project
+*.sublime-workspace
+
+# --- OS specific ---
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# --- Logs & temporary files ---
+logs/
+*.log
+
+# --- Project specific ---
+tmp/
+archive-*/
+
+# --- Static test fixtures (allowed) ---
+!tests/fixtures/*.pem
