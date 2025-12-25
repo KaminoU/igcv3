@@ -8,6 +8,11 @@ import { ensureDirAsync, fileExistsAsync, isDirectoryAsync } from './file';
 import { logger } from './logger';
 import { getPathModule, isWindowsPath } from './path-utils';
 
+/** Check if error is a Node.js ENOENT error (file/dir not found). */
+const isEnoent = (error: unknown): boolean => {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
+};
+
 /**
  * Options for resolving output path.
  */
@@ -98,8 +103,7 @@ const getExistingParent = async (
       await fs.promises.stat(current);
       foundParent = true;
     } catch (error: unknown) {
-      const err = error as NodeJS.ErrnoException;
-      if (!err.code || err.code !== 'ENOENT') {
+      if (!isEnoent(error)) {
         throw error;
       }
       const next = dirname(current);

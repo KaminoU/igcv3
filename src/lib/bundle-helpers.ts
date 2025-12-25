@@ -78,7 +78,9 @@ export const parseSingleCert = (certPath: string): forge.pki.Certificate | null 
     const content = readTextFile(certPath);
     return forge.pki.certificateFromPem(content);
   } catch {
-    return null; // ECDSA or invalid
+    // Expected: node-forge cannot parse ECDSA/Ed25519 certificates.
+    // Fallback to null triggers universal parser in callers.
+    return null;
   }
 };
 
@@ -132,6 +134,8 @@ export const parseSingleCertUniversal = (certPath: string): CertificateInfo | nu
     const content = readTextFile(certPath);
     return parseCertificate(content);
   } catch {
+    // File not found, unreadable, or invalid certificate format.
+    // Callers handle null gracefully (skip or report as error).
     return null;
   }
 };

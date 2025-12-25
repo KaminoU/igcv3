@@ -11,6 +11,8 @@ import { getErrorMessage } from '../utils/errors';
 import { writeTextFile } from '../utils/file';
 import { alignRows, inferFormatFromExtension, Status } from '../utils/formatting';
 import { logger } from '../utils/logger';
+// Side-effect import: registers ESC key handling for inquirer prompts
+// and fuzzypath plugin. Must be imported before any inquirer.prompt() calls.
 import '../utils/interrupted-prompt';
 import { PromptUtils } from '../utils/prompts';
 import { resolveOutputPath } from '../utils/output-path';

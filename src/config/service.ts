@@ -4,7 +4,7 @@ import os from 'os';
 import path from 'path';
 import { z } from 'zod';
 import { getErrorMessage } from '../utils/errors';
-import { logger, LogLevel } from '../utils/logger';
+import { logger, LogLevel, LOG_LEVEL_MAP } from '../utils/logger';
 import { CONFIG_FILENAME, INTERNAL_CONFIG_PATH, SYSTEM_CONFIG_PATH } from './constants';
 import { DEFAULT_CONFIG } from './defaults';
 import { AppConfig } from './schema';
@@ -359,13 +359,6 @@ export class ConfigService {
   }
 
   private mapLogLevel(level: string): LogLevel {
-    const map: Record<string, LogLevel> = {
-      debug: LogLevel.DEBUG,
-      info: LogLevel.INFO,
-      warn: LogLevel.WARN,
-      error: LogLevel.ERROR,
-      silent: LogLevel.SILENT,
-    };
-    return map[level] ?? LogLevel.INFO;
+    return LOG_LEVEL_MAP[level] ?? LogLevel.INFO;
   }
 }

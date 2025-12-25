@@ -36,6 +36,24 @@ export const assertNever = (value: never, message?: string): never => {
 };
 
 /**
+ * Type guard for Node.js system errors (e.g., ENOENT, EACCES).
+ * These errors have a `code` property with a string error code.
+ * Note: Avoids instanceof check which can fail across async/Jest realms.
+ */
+export const isNodeError = (error: unknown): error is NodeJS.ErrnoException => {
+  return (
+    typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string'
+  );
+};
+
+/**
+ * Check if an error is a specific Node.js error code (e.g., 'ENOENT').
+ */
+export const isNodeErrorCode = (error: unknown, code: string): boolean => {
+  return isNodeError(error) && error.code === code;
+};
+
+/**
  * Extract error message from an unknown caught value.
  * Handles Error instances, strings, and other types safely.
  *
