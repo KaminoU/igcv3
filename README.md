@@ -7,6 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue)](https://www.typescriptlang.org/)
 [![Build](https://img.shields.io/github/actions/workflow/status/KaminoU/igcv3/ci.yml?branch=main&label=CI)](https://github.com/KaminoU/igcv3/actions)
 [![Tests](https://img.shields.io/badge/tests-jest%20%2B%20e2e-brightgreen)](#-testing)
+[![Documentation](https://img.shields.io/badge/docs-github.io-blue?logo=readthedocs&logoColor=white)](https://kaminou.github.io/igcv3/index.html)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ## 🎯 What is igcv3?
