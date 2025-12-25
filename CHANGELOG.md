@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0][1.1.0] - 2025-12-25
+
+### Changed
+
+- Replace deprecated `inquirer-interrupted-prompt` with pure Node.js implementation
+- Extract `LOG_LEVEL_MAP` constant to eliminate code duplication
+- Fix Ctrl+C exit code (130 instead of 0) for proper signal handling
+
+### Added
+
+- `isNodeError` and `isNodeErrorCode` type guards in `errors.ts`
+- Documentation for config cascade order in `schema.ts`
+- Comments explaining silent catch blocks in `bundle-helpers.ts`
+
+### Fixed
+
+- ESC key handling now works without external dependencies
+- Jest compatibility via test environment detection
+
 ## [1.0.0][1.0.0] - 2025-12-25
 
 ### Added
@@ -72,4 +91,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed redundant type cast in manifest processing (audit P2)
 - Added defensive comments for Forge-only RSA CSR parsing paths
 
+[1.1.0]: https://github.com/KaminoU/igcv3/releases/tag/v1.1.0
 [1.0.0]: https://github.com/KaminoU/igcv3/releases/tag/v1.0.0

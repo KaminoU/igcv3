@@ -1,6 +1,6 @@
 {
   "name": "igcv3",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cross-platform, config-driven CLI for PKI/certificate management (RSA/ECDSA/Ed25519 keys, CSRs, chains). OpenSSL-free, RFC-compliant. Supports Node.js 20.x & 22.x.",
   "author": "Michel TRUONG",
   "license": "MIT",
