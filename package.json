@@ -4,6 +4,14 @@
   "description": "Cross-platform, config-driven CLI for PKI/certificate management (RSA/ECDSA/Ed25519 keys, CSRs, chains). OpenSSL-free, RFC-compliant. Supports Node.js 20.x & 22.x.",
   "author": "Michel TRUONG",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaminoU/igcv3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KaminoU/igcv3/issues"
+  },
+  "homepage": "https://github.com/KaminoU/igcv3#readme",
   "engines": {
     "node": ">=20.0.0"
   },
